@@ -14,6 +14,7 @@ import {
   Rocket,
   Ruler,
   Shield,
+  Sparkles,
   Type,
   Wand2,
   Workflow,
@@ -102,6 +103,8 @@ export const docsNavigation: DocsNavGroup[] = [
         packages: ['react'],
       },
       { title: 'Torph', href: '/docs/integrations/torph', icon: Wand2, featured: true },
+      // A standalone page outside /docs: the link leaves the docs layout.
+      { title: 'Torph plugins', href: '/torph-plugins', icon: Sparkles },
       {
         title: 'NumberFlow',
         href: '/docs/integrations/number-flow',
@@ -133,6 +136,8 @@ export function getVisibleNavigation(selectedPackage: PackageTab): DocsNavGroup[
     .filter((group) => group.items.length > 0);
 }
 
+const isDocsPage = (item: DocsNavItem) => item.href.startsWith('/docs');
+
 export interface FlatNavItem {
   title: string;
   href: string;
@@ -143,9 +148,12 @@ export function getFlatNavigation(
   packagePrefix: PackageRoutePrefix
 ): FlatNavItem[] {
   return getVisibleNavigation(selectedPackage).flatMap((group) =>
-    group.items.map((item) => ({
-      title: item.title,
-      href: getPackageHref(item.href, packagePrefix),
-    }))
+    // Pages outside /docs are in the sidebar only, not in the previous/next pager.
+    group.items
+      .filter(isDocsPage)
+      .map((item) => ({
+        title: item.title,
+        href: getPackageHref(item.href, packagePrefix),
+      }))
   );
 }

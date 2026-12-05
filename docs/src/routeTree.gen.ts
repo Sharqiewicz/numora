@@ -9,6 +9,7 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as TorphPluginsRouteImport } from './routes/torph-plugins'
 import { Route as SwapRouteImport } from './routes/swap'
 import { Route as Presentation2RouteImport } from './routes/presentation-2'
 import { Route as PresentationRouteImport } from './routes/presentation'
@@ -57,6 +58,11 @@ import { Route as DocsNumoraReactFeaturesFormatOnRouteImport } from './routes/do
 import { Route as DocsNumoraReactFeaturesDecimalsRouteImport } from './routes/docs/numora-react/features/decimals'
 import { Route as DocsNumoraReactFeaturesCompactNotationRouteImport } from './routes/docs/numora-react/features/compact-notation'
 
+const TorphPluginsRoute = TorphPluginsRouteImport.update({
+  id: '/torph-plugins',
+  path: '/torph-plugins',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SwapRoute = SwapRouteImport.update({
   id: '/swap',
   path: '/swap',
@@ -333,6 +339,7 @@ export interface FileRoutesByFullPath {
   '/presentation': typeof PresentationRoute
   '/presentation-2': typeof Presentation2Route
   '/swap': typeof SwapRoute
+  '/torph-plugins': typeof TorphPluginsRoute
   '/api/trpc/$': typeof ApiTrpcSplatRoute
   '/docs/numora-react/anatomy': typeof DocsNumoraReactAnatomyRoute
   '/docs/numora-react/how-it-works': typeof DocsNumoraReactHowItWorksRoute
@@ -382,6 +389,7 @@ export interface FileRoutesByTo {
   '/presentation': typeof PresentationRoute
   '/presentation-2': typeof Presentation2Route
   '/swap': typeof SwapRoute
+  '/torph-plugins': typeof TorphPluginsRoute
   '/api/trpc/$': typeof ApiTrpcSplatRoute
   '/docs/numora-react/anatomy': typeof DocsNumoraReactAnatomyRoute
   '/docs/numora-react/how-it-works': typeof DocsNumoraReactHowItWorksRoute
@@ -432,6 +440,7 @@ export interface FileRoutesById {
   '/presentation': typeof PresentationRoute
   '/presentation-2': typeof Presentation2Route
   '/swap': typeof SwapRoute
+  '/torph-plugins': typeof TorphPluginsRoute
   '/api/trpc/$': typeof ApiTrpcSplatRoute
   '/docs/numora-react/anatomy': typeof DocsNumoraReactAnatomyRoute
   '/docs/numora-react/how-it-works': typeof DocsNumoraReactHowItWorksRoute
@@ -483,6 +492,7 @@ export interface FileRouteTypes {
     | '/presentation'
     | '/presentation-2'
     | '/swap'
+    | '/torph-plugins'
     | '/api/trpc/$'
     | '/docs/numora-react/anatomy'
     | '/docs/numora-react/how-it-works'
@@ -532,6 +542,7 @@ export interface FileRouteTypes {
     | '/presentation'
     | '/presentation-2'
     | '/swap'
+    | '/torph-plugins'
     | '/api/trpc/$'
     | '/docs/numora-react/anatomy'
     | '/docs/numora-react/how-it-works'
@@ -581,6 +592,7 @@ export interface FileRouteTypes {
     | '/presentation'
     | '/presentation-2'
     | '/swap'
+    | '/torph-plugins'
     | '/api/trpc/$'
     | '/docs/numora-react/anatomy'
     | '/docs/numora-react/how-it-works'
@@ -631,11 +643,19 @@ export interface RootRouteChildren {
   PresentationRoute: typeof PresentationRoute
   Presentation2Route: typeof Presentation2Route
   SwapRoute: typeof SwapRoute
+  TorphPluginsRoute: typeof TorphPluginsRoute
   ApiTrpcSplatRoute: typeof ApiTrpcSplatRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/torph-plugins': {
+      id: '/torph-plugins'
+      path: '/torph-plugins'
+      fullPath: '/torph-plugins'
+      preLoaderRoute: typeof TorphPluginsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/swap': {
       id: '/swap'
       path: '/swap'
@@ -1072,6 +1092,7 @@ const rootRouteChildren: RootRouteChildren = {
   PresentationRoute: PresentationRoute,
   Presentation2Route: Presentation2Route,
   SwapRoute: SwapRoute,
+  TorphPluginsRoute: TorphPluginsRoute,
   ApiTrpcSplatRoute: ApiTrpcSplatRoute,
 }
 export const routeTree = rootRouteImport

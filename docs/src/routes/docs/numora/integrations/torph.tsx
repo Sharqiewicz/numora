@@ -2,11 +2,12 @@ import { createFileRoute, Link } from '@tanstack/react-router';
 import { CodeBlock } from '@/components/CodeBlock';
 import { OverlayExplainer } from '@/components/docs/OverlayExplainer';
 import { InstallTabs } from '@/components/InstallTabs';
+import { TorphPluginsDemo } from '@/components/TorphPluginsDemo';
 import { TorphVanillaBlurDemo } from '@/components/TorphVanillaBlurDemo';
 import { TorphVanillaDemo } from '@/components/TorphVanillaDemo';
 
 const TORPH_PAGE_URL = 'https://numeric-input.com/docs/numora/integrations/torph';
-const TORPH_LIB_URL = 'https://torph.lochie.me/';
+const TORPH_LIB_URL = 'https://torph.dev/';
 const LOCHIE_URL = 'https://lochie.me/';
 
 const META_TITLE = 'Torph integration | Numora';
@@ -255,8 +256,8 @@ morph.update('0')`}
           <strong>
             <code>display.textContent = ''</code>
           </strong>{' '}
-          empties a placeholder, such as an SSR <code>0</code>, before Torph takes over the span. The line
-          is optional, because Torph removes leftover text nodes itself when it renders.
+          empties a placeholder, such as an SSR <code>0</code>, before Torph takes over the span.
+          The line is optional, because Torph removes leftover text nodes itself when it renders.
         </li>
         <li>
           <strong>
@@ -322,6 +323,37 @@ morph.update('0')`}
         </li>
       </ul>
 
+      <h2>Plugins</h2>
+      <p>
+        Torph 0.2 has plugins. A plugin changes how Torph cuts the text up, how the text moves, or
+        both. Pass them to <code>TextMorph</code> as the <code>plugins</code> option. The overlay
+        stays the same: Numora still hands Torph the text and the caret. Pick a plugin, then type in
+        the field.
+      </p>
+      <TorphPluginsDemo vanilla />
+      <ul>
+        <li>
+          Each plugin is its own import, <code>torph/plugins/&lt;name&gt;</code>, so your bundle
+          holds only the ones you use.
+        </li>
+        <li>
+          <code>plugins</code> replaces Torph&apos;s default list, <code>[classic()]</code>. To keep
+          the default motion and add to it, put <code>classic()</code> first, as in{' '}
+          <code>[classic(), scale()]</code>.
+        </li>
+        <li>
+          A new array on every render is fine. Torph compares plugins by name and options, and
+          rebuilds the morph only when those change.
+        </li>
+      </ul>
+      <p>
+        The field above shows eight. The full list is at{' '}
+        <a href="https://torph.dev/plugins" target="_blank" rel="noreferrer noopener">
+          torph.dev/plugins
+        </a>
+        .
+      </p>
+
       <h2>Reducing motion</h2>
       <p>
         Torph respects <code>prefers-reduced-motion</code> by default. If a user opts out of
@@ -365,7 +397,7 @@ input.remove()`}
       <p>
         The Torph library lives at{' '}
         <a href={TORPH_LIB_URL} target="_blank" rel="noreferrer noopener">
-          torph.lochie.me
+          torph.dev
         </a>{' '}
         and is published on npm as <code>torph</code>. Install both packages with{' '}
         <code>npm install numora torph</code>.

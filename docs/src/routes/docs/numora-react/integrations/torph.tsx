@@ -5,9 +5,10 @@ import { InstallTabs } from '@/components/InstallTabs';
 import { TorphBlurDemo } from '@/components/TorphBlurDemo';
 import { TorphDemo } from '@/components/TorphDemo';
 import { TorphLocalePlayground } from '@/components/TorphLocalePlayground';
+import { TorphPluginsDemo } from '@/components/TorphPluginsDemo';
 
 const TORPH_PAGE_URL = 'https://numeric-input.com/docs/numora-react/integrations/torph';
-const TORPH_LIB_URL = 'https://torph.lochie.me/';
+const TORPH_LIB_URL = 'https://torph.dev/';
 const LOCHIE_URL = 'https://lochie.me/';
 
 const META_TITLE = 'Torph integration | Numora React';
@@ -296,6 +297,37 @@ function AnimatedInput() {
         </li>
       </ul>
 
+      <h2>Plugins</h2>
+      <p>
+        Torph 0.2 has plugins. A plugin changes how Torph cuts the text up, how the text moves, or
+        both. Pass them to <code>TextMorph</code> as the <code>plugins</code> prop. The overlay
+        stays the same: Numora still hands Torph the text and the caret. Pick a plugin, then type in
+        the field.
+      </p>
+      <TorphPluginsDemo />
+      <ul>
+        <li>
+          Each plugin is its own import, <code>torph/plugins/&lt;name&gt;</code>, so your bundle
+          holds only the ones you use.
+        </li>
+        <li>
+          <code>plugins</code> replaces Torph&apos;s default list, <code>[classic()]</code>. To keep
+          the default motion and add to it, put <code>classic()</code> first, as in{' '}
+          <code>[classic(), scale()]</code>.
+        </li>
+        <li>
+          A new array on every render is fine. Torph compares plugins by name and options, and
+          rebuilds the morph only when those change.
+        </li>
+      </ul>
+      <p>
+        The field above shows eight. The full list is at{' '}
+        <a href="https://torph.dev/plugins" target="_blank" rel="noreferrer noopener">
+          torph.dev/plugins
+        </a>
+        .
+      </p>
+
       <h2>Try it with any locale</h2>
       <p>
         Switch the locale, then type or paste. Torph is handed the text the field shows, so the
@@ -335,7 +367,7 @@ function AnimatedInput() {
       <p>
         The Torph library lives at{' '}
         <a href={TORPH_LIB_URL} target="_blank" rel="noreferrer noopener">
-          torph.lochie.me
+          torph.dev
         </a>{' '}
         and is published on npm as <code>torph</code>. Install both packages with{' '}
         <code>npm install numora-react torph</code>.

@@ -1,7 +1,7 @@
 import { formatValue } from 'numora';
 import { NumoraInput, type NumoraInputProps } from 'numora-react';
 import { type Ref, useRef, useState } from 'react';
-import { TextMorph } from 'torph/react';
+import { TextMorph, type TextMorphProps } from 'torph/react';
 import { cn } from '@/lib/utils';
 import { demoOverlayInput } from './DemoFrame';
 
@@ -21,6 +21,8 @@ type TorphFieldProps = NumoraInputProps & {
    * the focus strip to settle.
    */
   demoCaret?: boolean | 'hold';
+  /** Torph plugins for the display layer. Left out, Torph runs its default `classic()`. */
+  plugins?: TextMorphProps['plugins'];
 };
 
 /**
@@ -33,6 +35,7 @@ export function TorphField({
   ref,
   focusedCaretOnly,
   demoCaret,
+  plugins,
   className,
   onFormattedValueChange,
   ...props
@@ -53,7 +56,7 @@ export function TorphField({
         className={cn('pointer-events-none whitespace-pre', demoCaret && 'flex items-center')}
       >
         {/* The caret tells Torph where the edit was, so digits move instead of renumbering. */}
-        <TextMorph cursorIndex={caret} ease={EASE} {...morphLocale}>
+        <TextMorph cursorIndex={caret} ease={EASE} plugins={plugins} {...morphLocale}>
           {text || '0'}
         </TextMorph>
         {demoCaret && (
