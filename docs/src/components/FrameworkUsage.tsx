@@ -11,7 +11,7 @@ import {
 } from '@/components/FrameworkLogos';
 import { MorphCodeBlock, morphButtonClass } from '@/components/MorphCodeBlock';
 
-// Home-page "Usage" switcher, modelled on the one at https://torph.lochie.me:
+// Home-page "Usage" switcher, modelled on the one at https://torph.dev:
 // a row of framework buttons and a single code block whose text morphs
 // (via Torph) between the framework snippets instead of being swapped.
 
